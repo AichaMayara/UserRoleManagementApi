@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>UserRoleManagementApi</name>
+    </assembly>
+    <members>
+        <member name="T:UserRoleManagementApi.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:UserRoleManagementApi.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:UserRoleManagementApi.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:UserRoleManagementApi.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:UserRoleManagementApi.Services.Interfaces.IUserService.GetUserById(System.Int32)">
+            get
+        </member>
+        <member name="M:UserRoleManagementApi.Services.Interfaces.IUserService.CreateUser(UserRoleManagementApi.Models.User)">
+            get
+        </member>
+        <member name="M:UserRoleManagementApi.Services.Interfaces.IUserService.UpdateUser(UserRoleManagementApi.Models.User)">
+            post
+        </member>
+        <member name="M:UserRoleManagementApi.Services.Interfaces.IUserService.DeleteUser(System.Int32)">
+            put
+        </member>
+    </members>
+</doc>

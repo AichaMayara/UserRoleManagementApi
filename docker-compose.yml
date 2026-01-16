@@ -1,0 +1,48 @@
+#Creates two containers: one for your API, one for the database
+
+#Makes them talk to each other
+
+#Runs everything with one command: docker-compose up
+#--------------------------------------------------------
+version: '3.8'
+
+# You define all the services (containers) under this section
+services:
+  #API Container
+  api:
+    build:                #build: tells Docker to build the image instead of using a prebuilt one.
+      context: .            # "Start from this folder"
+      dockerfile: Dockerfile # "Look for a file called Dockerfile in root folder and follow the instructions inside it to build the api container."
+    ports:
+      - "5000:80"  #    "host[the port on your computer]:container"  "Outside the container, I want to use port 5000.Inside the container, my app runs on port 80."
+    depends_on: #This ensures the db service (PostgreSQL) starts before the API.
+      - db
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development #"Run ASP.NET in Development mode" (shows errors, uses dev config).
+      - ConnectionStrings__DefaultConnection=Host=localhost;Port=5432;Database=UserRoleDB;Username=Aicha;Password=hedimayara
+    networks:
+      - app-network
+
+   #DB Container
+
+  db:
+    image: postgres:15 #"Download the official PostgreSQL version 15 and run it."
+    container_name: postgres-db
+    restart: always #"If the container crashes, automatically restart it."
+    environment:
+      POSTGRES_USER: Aicha
+      POSTGRES_PASSWORD: hedimayara
+      POSTGRES_DB: UserRoleDB
+    volumes:
+      - postgres-data:/var/lib/postgresql/data #This saves your database data outside the container (in your system), so that even if the PostgreSQL container stops or is deleted, your data is not lost.
+                                               #/var/lib/postgresql/data: is where PostgreSQL stores data inside the container.
+    ports:
+      - "5432:5432"
+    networks:
+      - app-network
+
+volumes:
+  postgres-data:
+
+networks:
+  app-network:
