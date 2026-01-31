@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UserRoleManagementApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+972b690fc8a51224949f26a81b50fc77523a6baf")]
 [assembly: System.Reflection.AssemblyProductAttribute("UserRoleManagementApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UserRoleManagementApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,11 +1,19 @@
 using Microsoft.AspNetCore.Mvc;
 using UserRoleManagementApi.Models;
 using UserRoleManagementApi.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace UserRoleManagementApi.Controllers
-{
+{   [Authorize] 
     [ApiController]
     [Route("api/[controller]")]
+      
+         // 🔐 ALL endpoints require login  ,What this means
+
+         //Now every endpoint inside requires a valid JWT token.
+
+         //If someone calls API without token → ❌ 401 Unauthorized.
+
     public class UsersController : ControllerBase
     {
         private readonly IUserService _userService;
@@ -14,7 +22,8 @@ namespace UserRoleManagementApi.Controllers
         {
             _userService = userService;
         }
-
+        
+        [Authorize]
         [HttpGet]
         public async Task<ActionResult<List<UserResponseDTO>>> GetAll()
         {
@@ -36,7 +45,7 @@ namespace UserRoleManagementApi.Controllers
 
             return Ok(userDtos);
         }
-
+        [Authorize]
         [HttpGet("{id}")]
         public async Task<ActionResult<UserResponseDTO>> Get(int id)
         {
@@ -63,6 +72,7 @@ namespace UserRoleManagementApi.Controllers
             return Ok(dto);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<ActionResult<UserResponseDTO>> Create(UserCreateUpdateDTO dto)
         {
@@ -89,6 +99,7 @@ namespace UserRoleManagementApi.Controllers
             return CreatedAtAction(nameof(Get), new { id = result.Id }, result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, UserCreateUpdateDTO dto)
         {
@@ -113,6 +124,7 @@ namespace UserRoleManagementApi.Controllers
             }
         }
 
+        [Authorize(Roles = "Admin")] 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -120,6 +132,7 @@ namespace UserRoleManagementApi.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost("{userId}/assign-role/{roleId}")]
         public async Task<IActionResult> AssignRole(int userId, int roleId)
         {
@@ -134,6 +147,8 @@ namespace UserRoleManagementApi.Controllers
             }
         }
 
+
+        [Authorize(Roles = "Admin")]
         [HttpPost("{userId}/remove-role/{roleId}")]
         public async Task<IActionResult> RemoveRole(int userId, int roleId)
         {
@@ -147,7 +162,7 @@ namespace UserRoleManagementApi.Controllers
                 return BadRequest(ex.Message);
             }
         }
-
+        
         [HttpGet("with-roles")]
         public async Task<ActionResult<List<UserResponseDTO>>> GetAllWithRoles()
         {
@@ -163,7 +178,7 @@ namespace UserRoleManagementApi.Controllers
 
             return Ok(userDtos);
         }
-
+        
         [HttpGet("{id}/with-roles")]
         public async Task<ActionResult<UserResponseDTO>> GetWithRoles(int id)
         {
@@ -181,7 +196,7 @@ namespace UserRoleManagementApi.Controllers
 
             return Ok(dto);
         }
-
+        
         [HttpGet("with-posts")]
         public async Task<ActionResult<List<UserResponseDTO>>> GetAllWithPosts()
         {
@@ -203,7 +218,8 @@ namespace UserRoleManagementApi.Controllers
 
             return Ok(userDtos);
         }
-
+        
+        
         [HttpGet("{id}/with-posts")]
         public async Task<ActionResult<UserResponseDTO>> GetWithPosts(int id)
         {
